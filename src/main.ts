@@ -71,13 +71,34 @@ renderer.setSize(sizes.width, sizes.height);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
 /**
- * Test
+ * Fireworks
  */
-const test = new THREE.Mesh(
-  new THREE.BoxGeometry(1, 1, 1),
-  new THREE.MeshBasicMaterial(),
-);
-scene.add(test);
+
+const createFirework = (count: number, position: THREE.Vector3) => {
+  // geometry
+  const positionsArray = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    positionsArray[i * 3] = Math.random() - 0.5;
+    positionsArray[i * 3 + 1] = Math.random() - 0.5;
+    positionsArray[i * 3 + 2] = Math.random() - 0.5;
+  }
+  const positionsAttribute = new THREE.Float32BufferAttribute(
+    positionsArray,
+    3,
+  );
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", positionsAttribute);
+
+  // material
+  const material = new THREE.PointsMaterial();
+
+  // points
+  const firework = new THREE.Points(geometry, material);
+  firework.position.copy(position);
+  scene.add(firework);
+};
+
+createFirework(100, new THREE.Vector3(0, 0, 0));
 
 /**
  * Animate
