@@ -1,9 +1,9 @@
 import GUI from "lil-gui";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import "./style.css";
-import fireworkVertexShader from "./shaders/firework/vertex.glsl";
 import fireworkFragmentShader from "./shaders/firework/fragment.glsl";
+import fireworkVertexShader from "./shaders/firework/vertex.glsl";
+import "./style.css";
 
 /**
  * Base
@@ -26,15 +26,24 @@ const textureLoader = new THREE.TextureLoader();
 /**
  * Sizes
  */
+
+const pixelRatio = Math.min(window.devicePixelRatio, 2);
 const sizes = {
   width: window.innerWidth,
   height: window.innerHeight,
+  resolution: new THREE.Vector2(
+    window.innerWidth * pixelRatio,
+    window.innerHeight * pixelRatio,
+  ),
+  pixelRatio: pixelRatio,
 };
 
 window.addEventListener("resize", () => {
   // Update sizes
   sizes.width = window.innerWidth;
   sizes.height = window.innerHeight;
+  sizes.resolution.set(sizes.width * pixelRatio, sizes.height * pixelRatio);
+  sizes.pixelRatio = Math.min(window.devicePixelRatio, 2);
 
   // Update camera
   camera.aspect = sizes.width / sizes.height;
@@ -42,7 +51,7 @@ window.addEventListener("resize", () => {
 
   // Update renderer
   renderer.setSize(sizes.width, sizes.height);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(sizes.pixelRatio);
 });
 
 /**
@@ -70,7 +79,7 @@ const renderer = new THREE.WebGLRenderer({
   antialias: true,
 });
 renderer.setSize(sizes.width, sizes.height);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(sizes.pixelRatio);
 
 /**
  * Fireworks
@@ -101,6 +110,7 @@ const createFirework = (
     fragmentShader: fireworkFragmentShader,
     uniforms: {
       uSize: new THREE.Uniform(size),
+      uResolution: new THREE.Uniform(sizes.resolution),
     },
   });
 
@@ -110,7 +120,7 @@ const createFirework = (
   scene.add(firework);
 };
 
-createFirework(100, new THREE.Vector3(0, 0, 0), 50);
+createFirework(100, new THREE.Vector3(0, 0, 0), 0.5);
 
 /**
  * Animate
