@@ -85,10 +85,22 @@ renderer.setPixelRatio(sizes.pixelRatio);
  * Fireworks
  */
 
+const textures = [
+  textureLoader.load("/particles/1.png"),
+  textureLoader.load("/particles/2.png"),
+  textureLoader.load("/particles/3.png"),
+  textureLoader.load("/particles/4.png"),
+  textureLoader.load("/particles/5.png"),
+  textureLoader.load("/particles/6.png"),
+  textureLoader.load("/particles/7.png"),
+  textureLoader.load("/particles/8.png"),
+];
+
 const createFirework = (
   count: number,
   position: THREE.Vector3,
   size: number,
+  texture: THREE.Texture,
 ) => {
   // geometry
   const positionsArray = new Float32Array(count * 3);
@@ -104,13 +116,20 @@ const createFirework = (
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", positionsAttribute);
 
+  // remove the flip from the texture
+  texture.flipY = false;
+
   // material
   const material = new THREE.ShaderMaterial({
     vertexShader: fireworkVertexShader,
     fragmentShader: fireworkFragmentShader,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
     uniforms: {
       uSize: new THREE.Uniform(size),
       uResolution: new THREE.Uniform(sizes.resolution),
+      uTexture: new THREE.Uniform(texture),
     },
   });
 
@@ -120,7 +139,7 @@ const createFirework = (
   scene.add(firework);
 };
 
-createFirework(100, new THREE.Vector3(0, 0, 0), 0.5);
+createFirework(100, new THREE.Vector3(0, 0, 0), 0.5, textures[7]);
 
 /**
  * Animate
