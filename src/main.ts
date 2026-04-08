@@ -2,6 +2,8 @@ import GUI from "lil-gui";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import "./style.css";
+import fireworkVertexShader from "./shaders/firework/vertex.glsl";
+import fireworkFragmentShader from "./shaders/firework/fragment.glsl";
 
 /**
  * Base
@@ -74,7 +76,11 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
  * Fireworks
  */
 
-const createFirework = (count: number, position: THREE.Vector3) => {
+const createFirework = (
+  count: number,
+  position: THREE.Vector3,
+  size: number,
+) => {
   // geometry
   const positionsArray = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
@@ -90,7 +96,13 @@ const createFirework = (count: number, position: THREE.Vector3) => {
   geometry.setAttribute("position", positionsAttribute);
 
   // material
-  const material = new THREE.PointsMaterial();
+  const material = new THREE.ShaderMaterial({
+    vertexShader: fireworkVertexShader,
+    fragmentShader: fireworkFragmentShader,
+    uniforms: {
+      uSize: new THREE.Uniform(size),
+    },
+  });
 
   // points
   const firework = new THREE.Points(geometry, material);
@@ -98,7 +110,7 @@ const createFirework = (count: number, position: THREE.Vector3) => {
   scene.add(firework);
 };
 
-createFirework(100, new THREE.Vector3(0, 0, 0));
+createFirework(100, new THREE.Vector3(0, 0, 0), 50);
 
 /**
  * Animate
