@@ -104,17 +104,26 @@ const createFirework = (
 ) => {
   // geometry
   const positionsArray = new Float32Array(count * 3);
+  const sizesArray = new Float32Array(count);
+
   for (let i = 0; i < count; i++) {
     positionsArray[i * 3] = Math.random() - 0.5;
     positionsArray[i * 3 + 1] = Math.random() - 0.5;
     positionsArray[i * 3 + 2] = Math.random() - 0.5;
+
+    sizesArray[i] = Math.random();
   }
+
   const positionsAttribute = new THREE.Float32BufferAttribute(
     positionsArray,
     3,
   );
+  const sizesAttribute = new THREE.Float32BufferAttribute(sizesArray, 1);
+
   const geometry = new THREE.BufferGeometry();
+
   geometry.setAttribute("position", positionsAttribute);
+  geometry.setAttribute("aSize", sizesAttribute);
 
   // remove the flip from the texture
   texture.flipY = false;
