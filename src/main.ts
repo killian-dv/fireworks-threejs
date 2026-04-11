@@ -108,6 +108,7 @@ const createFirework = (
   // geometry
   const positionsArray = new Float32Array(count * 3);
   const sizesArray = new Float32Array(count);
+  const timeMultipliersArray = new Float32Array(count);
 
   for (let i = 0; i < count; i++) {
     const spherical = new THREE.Spherical(
@@ -122,6 +123,8 @@ const createFirework = (
     positionsArray[i * 3 + 2] = position.z;
 
     sizesArray[i] = Math.random();
+
+    timeMultipliersArray[i] = 1 + Math.random();
   }
 
   const positionsAttribute = new THREE.Float32BufferAttribute(
@@ -129,11 +132,16 @@ const createFirework = (
     3,
   );
   const sizesAttribute = new THREE.Float32BufferAttribute(sizesArray, 1);
+  const timeMultipliersAttribute = new THREE.Float32BufferAttribute(
+    timeMultipliersArray,
+    1,
+  );
 
   const geometry = new THREE.BufferGeometry();
 
   geometry.setAttribute("position", positionsAttribute);
   geometry.setAttribute("aSize", sizesAttribute);
+  geometry.setAttribute("aTimeMultiplier", timeMultipliersAttribute);
 
   // remove the flip from the texture
   texture.flipY = false;
