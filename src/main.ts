@@ -183,8 +183,19 @@ createFirework(
   0.5,
   textures[7],
   1,
-  new THREE.Color("8affff"),
+  new THREE.Color(0x8affff),
 );
+
+window.addEventListener("click", () => {
+  createFirework(
+    100,
+    new THREE.Vector3(0, 0, 0),
+    0.5,
+    textures[7],
+    1,
+    new THREE.Color(0x8affff),
+  );
+});
 
 /**
  * Animate
