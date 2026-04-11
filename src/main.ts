@@ -159,11 +159,21 @@ const createFirework = (
   firework.position.copy(position);
   scene.add(firework);
 
+  // destroy
+  const destroy = () => {
+    scene.remove(firework);
+    material.dispose();
+    geometry.dispose();
+  };
+
   // animate
   gsap.to(material.uniforms.uProgress, {
     value: 1,
     duration: 3,
     ease: "linear",
+    onComplete: () => {
+      destroy();
+    },
   });
 };
 
