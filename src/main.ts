@@ -101,15 +101,24 @@ const createFirework = (
   position: THREE.Vector3,
   size: number,
   texture: THREE.Texture,
+  radius: number,
+  color: THREE.Color,
 ) => {
   // geometry
   const positionsArray = new Float32Array(count * 3);
   const sizesArray = new Float32Array(count);
 
   for (let i = 0; i < count; i++) {
-    positionsArray[i * 3] = Math.random() - 0.5;
-    positionsArray[i * 3 + 1] = Math.random() - 0.5;
-    positionsArray[i * 3 + 2] = Math.random() - 0.5;
+    const spherical = new THREE.Spherical(
+      radius * 0.75 + Math.random() * 0.25,
+      Math.random() * Math.PI,
+      Math.random() * 2 * Math.PI,
+    );
+    const position = new THREE.Vector3().setFromSpherical(spherical);
+
+    positionsArray[i * 3] = position.x;
+    positionsArray[i * 3 + 1] = position.y;
+    positionsArray[i * 3 + 2] = position.z;
 
     sizesArray[i] = Math.random();
   }
@@ -139,6 +148,7 @@ const createFirework = (
       uSize: new THREE.Uniform(size),
       uResolution: new THREE.Uniform(sizes.resolution),
       uTexture: new THREE.Uniform(texture),
+      uColor: new THREE.Uniform(color),
     },
   });
 
@@ -148,7 +158,14 @@ const createFirework = (
   scene.add(firework);
 };
 
-createFirework(100, new THREE.Vector3(0, 0, 0), 0.5, textures[7]);
+createFirework(
+  100,
+  new THREE.Vector3(0, 0, 0),
+  0.5,
+  textures[7],
+  1,
+  new THREE.Color("8affff"),
+);
 
 /**
  * Animate
